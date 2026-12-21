@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import healthHandler from '../api/health.js';
-import bookHandler from '../api/appointments/book.js';
-import statusHandler from '../api/appointments/status.js';
-import myAppointmentsHandler from '../api/appointments/my.js';
-import cancelHandler from '../api/appointments/cancel.js';
-import adminOverviewHandler from '../api/admin/overview.js';
-import doctorDashboardHandler from '../api/doctors/dashboard.js';
+import bookHandler from '../handlers/appointments/book.js';
+import statusHandler from '../handlers/appointments/status.js';
+import myAppointmentsHandler from '../handlers/appointments/my.js';
+import cancelHandler from '../handlers/appointments/cancel.js';
+import adminOverviewHandler from '../handlers/admin/overview.js';
+import doctorDashboardHandler from '../handlers/doctors/dashboard.js';
 import sendEmailHandler from '../api/send-email.js';
 import type { ApiRequest, ApiResponse } from '../lib/http.js';
 

@@ -3,21 +3,21 @@ import type { ApiRequest, ApiResponse } from './lib/http.js';
 
 import healthHandler from './api/health.js';
 import sendEmailHandler from './api/send-email.js';
-import bookHandler from './api/appointments/book.js';
-import bookedSlotsHandler from './api/appointments/booked-slots.js';
-import statusHandler from './api/appointments/status.js';
-import myAppointmentsHandler from './api/appointments/my.js';
-import cancelHandler from './api/appointments/cancel.js';
-import doctorsListHandler from './api/doctors/list.js';
-import doctorsDetailHandler from './api/doctors/detail.js';
-import doctorsReviewsHandler from './api/doctors/reviews.js';
-import doctorsDashboardHandler from './api/doctors/dashboard.js';
-import doctorsProfileHandler from './api/doctors/profile.js';
-import doctorsAvailabilityHandler from './api/doctors/availability.js';
-import doctorsAppointmentStatusHandler from './api/doctors/appointment-status.js';
-import adminOverviewHandler from './api/admin/overview.js';
-import adminDoctorsHandler from './api/admin/doctors.js';
-import adminAppointmentsHandler from './api/admin/appointments.js';
+import bookHandler from './handlers/appointments/book.js';
+import bookedSlotsHandler from './handlers/appointments/booked-slots.js';
+import statusHandler from './handlers/appointments/status.js';
+import myAppointmentsHandler from './handlers/appointments/my.js';
+import cancelHandler from './handlers/appointments/cancel.js';
+import doctorsListHandler from './handlers/doctors/list.js';
+import doctorsDetailHandler from './handlers/doctors/detail.js';
+import doctorsReviewsHandler from './handlers/doctors/reviews.js';
+import doctorsDashboardHandler from './handlers/doctors/dashboard.js';
+import doctorsProfileHandler from './handlers/doctors/profile.js';
+import doctorsAvailabilityHandler from './handlers/doctors/availability.js';
+import doctorsAppointmentStatusHandler from './handlers/doctors/appointment-status.js';
+import adminOverviewHandler from './handlers/admin/overview.js';
+import adminDoctorsHandler from './handlers/admin/doctors.js';
+import adminAppointmentsHandler from './handlers/admin/appointments.js';
 
 type RouteHandler = (req: ApiRequest, res: ApiResponse) => unknown | Promise<unknown>;
 
