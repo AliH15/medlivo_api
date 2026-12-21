@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Medlivo API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List Doctors",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/list"
+      }
+    },
+    {
+      "name": "Doctor Detail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/detail?id=dr-ayesha-khan"
+      }
+    },
+    {
+      "name": "Get Booked Slots",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/appointments/booked-slots?doctorId=dr-ayesha-khan&date=2026-12-25"
+      }
+    },
+    {
+      "name": "Book Appointment (Atomic)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": \"dr-ayesha-khan\",\n  \"doctorName\": \"Dr. Ayesha Khan\",\n  \"specialty\": \"Cardiology\",\n  \"clinicAddress\": \"Shifa Heart & Medical Centre, Plot 14, F-8 Markaz, Islamabad\",\n  \"consultationFeePkr\": 3500,\n  \"appointmentDate\": \"2026-12-25\",\n  \"appointmentTime\": \"10:00 AM\",\n  \"patientName\": \"Ali Hassan\",\n  \"patientPhone\": \"03001234567\",\n  \"patientEmail\": \"ali@example.com\",\n  \"notes\": \"Routine checkup\"\n}"
+        },
+        "url": "{{baseUrl}}/appointments/book"
+      }
+    },
+    {
+      "name": "Track Appointment Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/appointments/status?code=MED-A1B2C3"
+      }
+    },
+    {
+      "name": "My Appointments (Authenticated)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/appointments/my"
+      }
+    },
+    {
+      "name": "Admin Overview (Admin Role)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/overview"
+      }
+    }
+  ]
+}
