@@ -15,6 +15,7 @@ import doctorsDashboardHandler from './handlers/doctors/dashboard.js';
 import doctorsProfileHandler from './handlers/doctors/profile.js';
 import doctorsAvailabilityHandler from './handlers/doctors/availability.js';
 import doctorsAppointmentStatusHandler from './handlers/doctors/appointment-status.js';
+import doctorsRegisterHandler from './handlers/doctors/register.js';
 import adminOverviewHandler from './handlers/admin/overview.js';
 import adminDoctorsHandler from './handlers/admin/doctors.js';
 import adminAppointmentsHandler from './handlers/admin/appointments.js';
@@ -36,6 +37,7 @@ const ROUTES: Record<string, RouteHandler> = {
   '/api/doctors/profile': doctorsProfileHandler,
   '/api/doctors/availability': doctorsAvailabilityHandler,
   '/api/doctors/appointment-status': doctorsAppointmentStatusHandler,
+  '/api/doctors/register': doctorsRegisterHandler,
   '/api/admin/overview': adminOverviewHandler,
   '/api/admin/doctors': adminDoctorsHandler,
   '/api/admin/appointments': adminAppointmentsHandler,

@@ -7,6 +7,7 @@ import dashboardHandler from '../../handlers/doctors/dashboard.js';
 import profileHandler from '../../handlers/doctors/profile.js';
 import availabilityHandler from '../../handlers/doctors/availability.js';
 import appointmentStatusHandler from '../../handlers/doctors/appointment-status.js';
+import registerHandler from '../../handlers/doctors/register.js';
 
 const ACTION_MAP: Record<string, (req: ApiRequest, res: ApiResponse) => unknown> = {
   list: listHandler,
@@ -16,6 +17,7 @@ const ACTION_MAP: Record<string, (req: ApiRequest, res: ApiResponse) => unknown>
   profile: profileHandler,
   availability: availabilityHandler,
   'appointment-status': appointmentStatusHandler,
+  register: registerHandler,
 };
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
