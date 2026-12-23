@@ -13,6 +13,7 @@ const profileUpdateSchema = z.object({
   clinicAddress: z.string().trim().min(2).optional(),
   city: z.string().trim().min(2).optional(),
   about: z.string().trim().max(1500).optional(),
+  imageUrl: z.string().trim().url('Enter a valid image URL').optional().or(z.literal('')),
 });
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
@@ -48,6 +49,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     if (d.clinicAddress !== undefined) updates.clinic_address = d.clinicAddress;
     if (d.city !== undefined) updates.city = d.city;
     if (d.about !== undefined) updates.about = d.about;
+    if (d.imageUrl !== undefined) updates.image_url = d.imageUrl || null;
 
     const supabase = getSupabaseAdmin();
     const { data: updated, error } = await supabase
