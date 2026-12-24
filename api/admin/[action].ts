@@ -3,11 +3,13 @@ import { applyCors } from '../../lib/cors.js';
 import overviewHandler from '../../handlers/admin/overview.js';
 import doctorsHandler from '../../handlers/admin/doctors.js';
 import appointmentsHandler from '../../handlers/admin/appointments.js';
+import patientsHandler from '../../handlers/admin/patients.js';
 
 const ACTION_MAP: Record<string, (req: ApiRequest, res: ApiResponse) => unknown> = {
   overview: overviewHandler,
   doctors: doctorsHandler,
   appointments: appointmentsHandler,
+  patients: patientsHandler,
 };
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {

@@ -55,11 +55,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     ).length;
 
     const specialtyMap = new Map<string, number>();
-    for (const appt of appointments as Array<{ specialty: string }>) {
+    let totalRevenuePkr = 0;
+    for (const appt of appointments as Array<{
+      specialty: string;
+      status: string;
+      consultation_fee_pkr?: number;
+    }>) {
       specialtyMap.set(
         appt.specialty,
         (specialtyMap.get(appt.specialty) ?? 0) + 1
       );
+      if (appt.status === 'Confirmed' || appt.status === 'Completed') {
+        totalRevenuePkr += appt.consultation_fee_pkr ?? 0;
+      }
     }
 
     const specialtyBreakdown = Array.from(specialtyMap.entries())
@@ -77,6 +85,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           confirmedAppointments,
           completedAppointments,
           cancelledAppointments,
+          totalRevenuePkr,
           specialtyBreakdown,
         },
         doctors,

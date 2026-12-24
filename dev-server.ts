@@ -19,6 +19,7 @@ import doctorsRegisterHandler from './handlers/doctors/register.js';
 import adminOverviewHandler from './handlers/admin/overview.js';
 import adminDoctorsHandler from './handlers/admin/doctors.js';
 import adminAppointmentsHandler from './handlers/admin/appointments.js';
+import adminPatientsHandler from './handlers/admin/patients.js';
 
 type RouteHandler = (req: ApiRequest, res: ApiResponse) => unknown | Promise<unknown>;
 
@@ -41,6 +42,7 @@ const ROUTES: Record<string, RouteHandler> = {
   '/api/admin/overview': adminOverviewHandler,
   '/api/admin/doctors': adminDoctorsHandler,
   '/api/admin/appointments': adminAppointmentsHandler,
+  '/api/admin/patients': adminPatientsHandler,
 };
 
 function readRawBody(req: http.IncomingMessage): Promise<string> {
