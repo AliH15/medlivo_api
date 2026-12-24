@@ -20,6 +20,8 @@ import adminOverviewHandler from './handlers/admin/overview.js';
 import adminDoctorsHandler from './handlers/admin/doctors.js';
 import adminAppointmentsHandler from './handlers/admin/appointments.js';
 import adminPatientsHandler from './handlers/admin/patients.js';
+import createCheckoutHandler from './handlers/payments/create-checkout.js';
+import stripeWebhookHandler from './handlers/payments/webhook.js';
 
 type RouteHandler = (req: ApiRequest, res: ApiResponse) => unknown | Promise<unknown>;
 
@@ -43,6 +45,8 @@ const ROUTES: Record<string, RouteHandler> = {
   '/api/admin/doctors': adminDoctorsHandler,
   '/api/admin/appointments': adminAppointmentsHandler,
   '/api/admin/patients': adminPatientsHandler,
+  '/api/payments/create-checkout': createCheckoutHandler,
+  '/api/payments/webhook': stripeWebhookHandler,
 };
 
 function readRawBody(req: http.IncomingMessage): Promise<string> {
