@@ -95,7 +95,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     if (userUpdateError) {
       return res.status(500).json({
         success: false,
-        error: 'Account created, but failed to assign doctor role.',
+        error: `Account created, but failed to assign doctor role: ${userUpdateError.message}`,
       });
     }
 
@@ -123,7 +123,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     if (doctorError) {
       return res.status(500).json({
         success: false,
-        error: 'Account created, but failed to save doctor degree profile.',
+        error: `Account created, but failed to save doctor degree profile: ${doctorError.message}`,
       });
     }
 
